@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKT.Ayush | 2026 Greeting Designer Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Cinzel:wght@400;700;900&family=Montserrat:wght@200;400;600&family=Orbitron:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #fcc201;
+            --gold-soft: #ffeb99;
+            --deep-space: #010409;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--deep-space);
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        canvas#fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .font-cursive { font-family: 'Dancing Script', cursive; }
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+
+        .glass-panel {
+            background: rgba(10, 15, 30, 0.45);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 50px 0 rgba(0, 0, 0, 0.8);
+        }
+
+        .card-preview {
+            aspect-ratio: 4 / 5;
+            position: relative;
+            overflow: hidden;
+            border-radius: 2.5rem;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card-preview:hover {
+            transform: translateY(-20px) rotateX(6deg) rotateY(6deg);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9), 0 0 50px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Themes */
+        .theme-luxe { background: linear-gradient(160deg, #000 0%, #1a1a1a 100%); border: 2px solid var(--gold); }
+        .theme-cosmos { background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%); border: 2px solid #9d50bb; }
+        .theme-eclipse { background: linear-gradient(180deg, #000 0%, #1a0000 100%); border: 2px solid #ff0000; }
+        .theme-cyber { background: linear-gradient(135deg, #000428 0%, #004e92 100%); border: 2px solid #00f2ff; }
+
+        /* Gradients */
+        .gold-gradient-text {
+            background: linear-gradient(to bottom, #fcc201 20%, #b8860b 50%, #fcc201 80%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            filter: drop-shadow(0 0 15px rgba(252, 194, 1, 0.4));
+        }
+        .eclipse-gradient-text {
+            background: linear-gradient(to bottom, #ffffff 0%, #ff0000 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.5));
+        }
+        .cyber-gradient-text {
+            background: linear-gradient(to right, #00f2ff, #0061ff, #ff00ff);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            filter: drop-shadow(0 0 15px rgba(0, 242, 255, 0.6));
+        }
+        .cosmos-gradient-text {
+            background: linear-gradient(to right, #9d50bb, #e100ff, #ffffff);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+
+        @keyframes scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+        .scanline {
+            position: absolute; width: 100%; height: 2px; background: rgba(0, 242, 255, 0.1);
+            animation: scanline 4s linear infinite; display: none;
+        }
+        .theme-cyber .scanline { display: block; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <canvas id="fireworks"></canvas>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-6 py-12">
+        <!-- Header -->
+        <header class="text-center mb-16 space-y-4">
+            <div class="inline-block px-6 py-1 glass-panel rounded-full text-[10px] uppercase tracking-[0.5em] mb-4 text-yellow-500 border-yellow-500/20">
+                Studio Signature: AKT.Ayush
+            </div>
+            <h1 id="mainTitle" class="text-7xl md:text-9xl font-cinzel font-black gold-gradient-text tracking-tighter transition-all duration-700">2026</h1>
+            <p class="text-slate-500 font-light tracking-[0.8em] uppercase text-[10px]">Ethereal Celebrations</p>
+        </header>
+
+        <main class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            
+            <section class="glass-panel p-10 rounded-[3rem]">
+                <h2 class="text-2xl font-cinzel font-bold mb-8 flex items-center gap-4">
+                    <span class="w-12 h-px bg-yellow-500"></span>
+                    AKT DESIGN LAB
+                </h2>
+
+                <div class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-widest text-slate-500 mb-2 font-bold">Recipient (To)</label>
+                            <input type="text" id="nameInput" placeholder="Enter recipient..." 
+                                   class="w-full bg-transparent border-b border-slate-800 focus:border-yellow-500 py-3 text-xl font-light outline-none transition-all text-white">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-widest text-slate-500 mb-2 font-bold">Sender (From)</label>
+                            <input type="text" id="senderInput" placeholder="Your name..." 
+                                   class="w-full bg-transparent border-b border-slate-800 focus:border-yellow-500 py-3 text-xl font-light outline-none transition-all text-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest text-slate-500 mb-4 font-bold">Atmosphere Selection</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <button onclick="setTheme('luxe')" class="group flex flex-col items-center gap-2">
+                                <div class="w-full h-12 rounded-xl bg-gradient-to-br from-yellow-600 to-black border border-white/5"></div>
+                                <span class="text-[8px] uppercase font-bold opacity-60">Gold</span>
+                            </button>
+                            <button onclick="setTheme('cosmos')" class="group flex flex-col items-center gap-2">
+                                <div class="w-full h-12 rounded-xl bg-gradient-to-br from-purple-800 to-black border border-white/5"></div>
+                                <span class="text-[8px] uppercase font-bold opacity-60">Stellar</span>
+                            </button>
+                            <button onclick="setTheme('eclipse')" class="group flex flex-col items-center gap-2">
+                                <div class="w-full h-12 rounded-xl bg-gradient-to-br from-red-900 to-black border border-white/5"></div>
+                                <span class="text-[8px] uppercase font-bold opacity-60">Eclipse</span>
+                            </button>
+                            <button onclick="setTheme('cyber')" class="group flex flex-col items-center gap-2">
+                                <div class="w-full h-12 rounded-xl bg-gradient-to-br from-cyan-600 to-blue-900 border border-white/5"></div>
+                                <span class="text-[8px] uppercase font-bold opacity-60">Cyber</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest text-slate-500 mb-3 font-bold">Heartfelt Note</label>
+                        <textarea id="msgInput" rows="2" class="w-full bg-black/30 border border-slate-800 rounded-2xl p-4 focus:border-yellow-500 outline-none text-sm font-light"
+                                  placeholder="Wishes for 2026..."></textarea>
+                    </div>
+
+                    <button id="downloadBtn" class="w-full py-5 rounded-2xl bg-white text-black font-black uppercase tracking-[0.3em] text-[10px] hover:bg-yellow-500 transition-all">
+                        Render Visual
+                    </button>
+                </div>
+            </section>
+
+            <section class="flex flex-col items-center">
+                <div id="card-capture" class="card-preview theme-luxe w-full max-w-[420px] p-12 flex flex-col justify-between items-center text-center shadow-2xl">
+                    <div class="scanline"></div>
+                    
+                    <div class="z-10 w-full flex justify-between items-center px-4 opacity-40">
+                        <span class="text-[7px] tracking-[0.4em] uppercase">2026 Wishes</span>
+                        <span class="text-[7px] tracking-[0.4em] uppercase">AKT-AYUSH-LTD</span>
+                    </div>
+
+                    <div class="relative py-12 z-10">
+                        <p class="text-[8px] tracking-[1.2em] uppercase text-slate-400 mb-4">Happy New Year</p>
+                        <h2 id="cardYear" class="text-8xl font-cinzel font-black gold-gradient-text leading-none tracking-tighter">2026</h2>
+                        <div class="absolute -inset-x-12 top-1/2 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+                    </div>
+
+                    <div class="space-y-6 w-full z-10">
+                        <p id="previewName" class="font-cursive text-6xl text-white drop-shadow-2xl">Your Name</p>
+                        <div class="flex items-center justify-center gap-4">
+                            <div class="w-10 h-px bg-white/10"></div>
+                            <span class="text-yellow-500 animate-pulse">✦</span>
+                            <div class="w-10 h-px bg-white/10"></div>
+                        </div>
+                        <p id="previewMsg" class="text-slate-300 font-light italic text-[13px] leading-relaxed max-w-[280px] mx-auto">
+                            May the year 2026 be a testament to your dreams becoming reality. Excellence awaits.
+                        </p>
+                    </div>
+
+                    <div class="mt-10 z-10">
+                        <div class="text-[8px] uppercase tracking-[0.6em] text-white/30 mb-1">A Masterpiece By</div>
+                        <div id="previewSender" class="text-[11px] font-cinzel font-black tracking-[0.2em] text-yellow-500 uppercase">AKT.Ayush</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let fireworks = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor(x, y, color, velocity, size = 2) {
+                this.x = x; this.y = y; this.color = color; this.velocity = velocity;
+                this.size = size; this.alpha = 1; this.friction = 0.95; this.gravity = 0.15;
+                this.decay = Math.random() * 0.015 + 0.005;
+            }
+            draw() {
+                ctx.save(); ctx.globalAlpha = this.alpha; ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color; ctx.shadowBlur = 15 * this.alpha;
+                ctx.shadowColor = this.color; ctx.fill(); ctx.restore();
+            }
+            update() {
+                this.velocity.x *= this.friction; this.velocity.y *= this.friction;
+                this.velocity.y += this.gravity; this.x += this.velocity.x;
+                this.y += this.velocity.y; this.alpha -= this.decay;
+            }
+        }
+
+        class Firework {
+            constructor(startX, startY, targetX, targetY, color) {
+                this.x = startX; this.y = startY; this.targetX = targetX; this.targetY = targetY;
+                this.color = color; this.velocity = { x: (targetX - startX) / 40, y: (targetY - startY) / 40 };
+                this.alive = true;
+            }
+            update() {
+                this.x += this.velocity.x; this.y += this.velocity.y;
+                this.velocity.y += 0.02;
+                if (Math.abs(this.y - this.targetY) < 10) { this.explode(); this.alive = false; }
+            }
+            draw() {
+                ctx.beginPath(); ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fillStyle = this.color; ctx.fill();
+            }
+            explode() {
+                const particleCount = 100;
+                const angleIncrement = (Math.PI * 2) / particleCount;
+                for (let i = 0; i < particleCount; i++) {
+                    const angle = angleIncrement * i;
+                    const power = Math.random() * 12 + 5;
+                    particles.push(new Particle(this.x, this.y, this.color, { x: Math.cos(angle) * power, y: Math.sin(angle) * power }, Math.random() * 3 + 1));
+                }
+            }
+        }
+
+        let currentTheme = 'luxe';
+
+        function createExplosion(x, y, theme) {
+            let colors = ['#fcc201', '#ffffff'];
+            if(theme === 'cosmos') colors = ['#9d50bb', '#e100ff', '#ffffff'];
+            if(theme === 'eclipse') colors = ['#ff0000', '#ffffff'];
+            if(theme === 'cyber') colors = ['#00f2ff', '#ff00ff', '#ffffff'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            fireworks.push(new Firework(x, canvas.height, x + (Math.random()-0.5)*100, y, color));
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(1, 4, 9, 0.25)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            fireworks.forEach((fw, i) => { if (fw.alive) { fw.update(); fw.draw(); } else { fireworks.splice(i, 1); } });
+            particles.forEach((p, i) => { if (p.alpha > 0) { p.update(); p.draw(); } else { particles.splice(i, 1); } });
+            requestAnimationFrame(animate);
+        }
+
+        setInterval(() => { if(Math.random() > 0.4) createExplosion(Math.random() * canvas.width, canvas.height * 0.2 + Math.random() * 300, currentTheme); }, 800);
+
+        // UI Logic
+        const nameInput = document.getElementById('nameInput');
+        const senderInput = document.getElementById('senderInput');
+        const msgInput = document.getElementById('msgInput');
+        const previewName = document.getElementById('previewName');
+        const previewSender = document.getElementById('previewSender');
+        const previewMsg = document.getElementById('previewMsg');
+        const cardContainer = document.getElementById('card-capture');
+        const cardYear = document.getElementById('cardYear');
+        const mainTitle = document.getElementById('mainTitle');
+
+        nameInput.addEventListener('input', (e) => previewName.textContent = e.target.value || "Your Name");
+        senderInput.addEventListener('input', (e) => previewSender.textContent = e.target.value || "AKT.Ayush");
+        msgInput.addEventListener('input', (e) => previewMsg.textContent = e.target.value || "May the year 2026 be a testament to your dreams becoming reality. Excellence awaits.");
+
+        function setTheme(theme) {
+            currentTheme = theme;
+            cardContainer.className = `card-preview theme-${theme} w-full max-w-[420px] p-12 flex flex-col justify-between items-center text-center shadow-2xl`;
+            const gradientMap = { luxe: 'gold-gradient-text', cosmos: 'cosmos-gradient-text', eclipse: 'eclipse-gradient-text', cyber: 'cyber-gradient-text' };
+            cardYear.className = `text-8xl font-cinzel font-black leading-none tracking-tighter ${gradientMap[theme]}`;
+            mainTitle.className = `text-7xl md:text-9xl font-cinzel font-black tracking-tighter transition-all duration-700 ${gradientMap[theme]}`;
+            for(let i=0; i<4; i++) setTimeout(() => createExplosion(Math.random() * canvas.width, canvas.height * 0.3, theme), i*100);
+        }
+
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            const btn = document.getElementById('downloadBtn');
+            btn.textContent = "SYNTHESIZING MASTERPIECE...";
+            for(let i=0; i<10; i++) setTimeout(() => createExplosion(Math.random() * canvas.width, 100 + Math.random() * 400, currentTheme), i*100);
+            setTimeout(() => {
+                btn.textContent = "DONE!";
+                setTimeout(() => btn.textContent = "Render Visual", 2000);
+                const alert = document.createElement('div');
+                alert.className = "fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 glass-panel p-10 rounded-[3rem] z-50 text-center border-yellow-500/50";
+                alert.innerHTML = `<h3 class="text-3xl font-cinzel text-yellow-500 mb-4">Visual Synthesized</h3><p class="text-sm opacity-60">Your 2026 card by <b>${previewSender.textContent}</b> is ready.<br>Take a screenshot to share!</p>`;
+                document.body.appendChild(alert);
+                setTimeout(() => alert.remove(), 5000);
+            }, 1500);
+        });
+
+        window.addEventListener('resize', resize);
+        resize(); animate();
+    </script>
+</body>
+</html>
